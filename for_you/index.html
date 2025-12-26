@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Для тебя</title>
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+body {
+    height: 100vh;
+    background: #000;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+}
+
+/* Слайдер */
+.slider {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+}
+.slide {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    transition: opacity 2s ease;
+}
+.slide.active {
+    opacity: 1;
+}
+
+/* Полупрозрачный наложение */
+.overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.45);
+}
+
+/* Контент текста */
+.content {
+    position: relative;
+    z-index: 2;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+.text-box {
+    max-width: 700px;
+    background: rgba(0,0,0,0.6);
+    padding: 25px;
+    border-radius: 15px;
+    color: #fff;
+    text-align: center;
+    font-size: 20px;
+    line-height: 1.5;
+}
+
+/* Кнопка прослушать */
+#play {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    z-index: 3;
+    padding: 10px 20px;
+    font-size: 16px;
+    cursor: pointer;
+}
+</style>
+</head>
+<body>
+
+<!-- Слайды -->
+<div class="slider">
+    <div class="slide active" style="background-image: url('foto1.jpg')"></div>
+    <div class="slide" style="background-image: url('foto2.jpg')"></div>
+    <div class="slide" style="background-image: url('foto3.jpg')"></div>
+    <div class="slide" style="background-image: url('foto4.jpg')"></div>
+    <div class="slide" style="background-image: url('foto5.jpg')"></div>
+    <div class="overlay"></div>
+</div>
+
+<!-- Контент -->
+<div class="content">
+    <div class="text-box" id="text-box">
+        Я понимаю, что этим не смогу сразу всё исправить.
+    </div>
+</div>
+
+<!-- Кнопка прослушать -->
+<button id="play">Прослушать</button>
+<audio id="music">
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+// Тексты для каждого слайда
+const texts = [
+  "Я понимаю, что этим не смогу сразу всё исправить.",
+  "Я не прошу прощения этим поступком — я хочу доказать, что ты действительно важна для меня, что мне важны твои чувства и ты сама.",
+  "Все моменты, прожитые с тобой — от первой совместной игры до построек в майне — для меня ценны именно потому, что они были с тобой.",
+  "Я понимаю свою ошибку и хочу её исправить. Даже если путь будет нелёгким, я готов пройти его, чтобы снова быть рядом.",
+  "Хочу двигаться дальше вместе с тобой, ценя каждый момент и делая его особенным."
+];
+
+const slides = document.querySelectorAll('.slide');
+const textBox = document.getElementById('text-box');
+let current = 0;
+
+function nextSlide() {
+    slides[current].classList.remove('active');
+    current = (current + 1) % slides.length;
+    slides[current].classList.add('active');
+    textBox.textContent = texts[current];
+}
+
+// Меняем слайд каждые 7 секунд
+setInterval(nextSlide, 7000);
+
+// Воспроизведение аудио
+const playBtn = document.getElementById("play");
+const music = document.getElementById("music");
+
+playBtn.addEventListener("click", () => {
+    music.play();
+});
+</script>
+
+</body>
+</html>
